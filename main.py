@@ -1,6 +1,6 @@
 import pygame
 from constants import *
-
+from player import Player
 def main():
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -12,6 +12,7 @@ def main():
     clock = pygame.time.Clock()
     delta = 0.0
     running = True
+    player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     while running:
 
         for event in pygame.event.get():
@@ -19,6 +20,7 @@ def main():
                 running = False
 
         screen.fill((0, 0, 0))  # bright green to test
+        player.draw(screen)
         pygame.display.flip()
         delta = clock.tick(60.0) / 1000
     pygame.quit()
