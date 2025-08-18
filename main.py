@@ -10,7 +10,7 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     pygame.display.set_caption("Asteroids")
     clock = pygame.time.Clock()
-    delta = 0.0
+    dt = 0.0
     running = True
     player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     while running:
@@ -21,8 +21,9 @@ def main():
 
         screen.fill((0, 0, 0))  # bright green to test
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
-        delta = clock.tick(60.0) / 1000
+        dt = clock.tick(60.0) / 1000
     pygame.quit()
 
 if __name__ == "__main__":
