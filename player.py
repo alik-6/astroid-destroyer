@@ -1,6 +1,6 @@
 from circleshape import CircleShape
 import pygame
-from constants import PLAYER_RADIUS, PLAYER_SHOOT_COOLDOWN, PLAYER_SHOOT_SPEED, PLAYER_SPEED, PLAYER_TURN_SPEED, SHOT_RADIUS
+from constants import PLAYER_RADIUS, PLAYER_SHOOT_COOLDOWN, PLAYER_SHOOT_SPEED, PLAYER_SPEED, PLAYER_TRAIL_COUNT, PLAYER_TRAIL_FADE_TIME, PLAYER_TURN_SPEED, SHOT_RADIUS
 from shot import Shot
 class Player(CircleShape):
     def __init__(self, x,y):
@@ -56,8 +56,8 @@ class Player(CircleShape):
         
     
         
-        self.trails.append([self.position.copy(), self.rotation, 0.5])
-        if len(self.trails) > 10:
+        self.trails.append([self.position.copy(), self.rotation, PLAYER_TRAIL_FADE_TIME])
+        if len(self.trails) > PLAYER_TRAIL_COUNT:
             self.trails.pop(0)
 
     def shot(self):
