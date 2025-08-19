@@ -7,16 +7,27 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
         self.timer = 0
+        self.trails = []
     # in the player class
-    def triangle(self):
-        forward = pygame.Vector2(0, 1).rotate(self.rotation)
-        right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
-        a = self.position + forward * self.radius
-        b = self.position - forward * self.radius - right
-        c = self.position - forward * self.radius + right
+    def triangle(self, rotation = None, position = None):
+        if rotation is None:
+            rotation = self.rotation
+        if position is None:
+            position = self.position
+        forward = pygame.Vector2(0, 1).rotate(rotation)
+        right = pygame.Vector2(0, 1).rotate(rotation + 90) * self.radius / 1.5
+        a = position + forward * self.radius
+        b = position - forward * self.radius - right
+        c = position - forward * self.radius + right
         return [a, b, c]
 
     def draw(self, screen):
+        for i, trail in enumerate(self.trails):
+            alpha = int(255 * (i / len(self.trails)))
+            color = (255,255,255, alpha)
+            trail_surface = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+            pygame.draw.polygon(trail_surface, color, self.triangle(trail[1], trail[0]), 2)
+            screen.blit(trail_surface, (0,0))
         pygame.draw.polygon(screen, "white", self.triangle(), 2)
 
     def rotate(self, dt):
@@ -33,11 +44,21 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+            self.rotate(-dt)
         if keys[pygame.K_SPACE]:
             self.shot()
+        for ghost in self.trails:
+            ghost[2] -= dt
+        self.trails = [g for g in self.trails if g[2] > 0] 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt
+        
+    
+        
+        self.trails.append([self.position.copy(), self.rotation, 0.5])
+        if len(self.trails) > 10:
+            self.trails.pop(0)
 
     def shot(self):
         if self.timer > 0:
